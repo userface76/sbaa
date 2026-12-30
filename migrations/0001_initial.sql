@@ -1,0 +1,4 @@
+CREATE TABLE records (id TEXT PRIMARY KEY NOT NULL, kind TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE INDEX records_kind ON records(kind);
+CREATE TABLE sessions (token_hash TEXT PRIMARY KEY NOT NULL, expires_at INTEGER NOT NULL, credential_version TEXT NOT NULL);
+CREATE TABLE rate_limits (key TEXT PRIMARY KEY NOT NULL, count INTEGER NOT NULL DEFAULT 0, reset_at INTEGER NOT NULL);
